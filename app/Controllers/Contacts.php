@@ -30,4 +30,29 @@ class Contacts extends BaseController
 
         return view('contacts/_rows', ['contacts' => [$contact]]);
     }
+
+    public function search()
+    {
+        $model = new ContactModel();
+        $search = $this->request->getPost('search');
+
+        if ($search) {
+            $contacts = $model->like('name', $search)
+                             ->orLike('phone', $search)
+                             ->orLike('email', $search)
+                             ->findAll();
+        } else {
+            $contacts = $model->findAll();
+        }
+
+        return view('contacts/_rows', ['contacts' => $contacts]);
+    }
+
+    public function delete($id)
+    {
+        $model = new ContactModel();
+        $model->delete($id);
+
+        return '';
+    }
 }

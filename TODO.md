@@ -30,23 +30,23 @@
 - [x] **Main Controller**
     - Create `Contacts` Controller.
     - Create `index()` method to fetch data and load the view.
-- [ ] **Main View Structure (`views/contacts/index.php`)**
+- [x] **Main View Structure (`views/contacts/index.php`)**
     - Use Bootstrap Container.
     - Add a "Search" input (`form-control`).
     - Add an "Export" button and "Import" form.
     - Add a Table (`table table-hover`).
     - **Crucial:** Isolate table rows into a partial view: `views/contacts/_rows.php`.
-- [ ] **Create Contact Feature**
+- [x] **Create Contact Feature**
     - Add a "Add New" button triggering a Bootstrap Modal.
     - Inside the modal: `<form hx-post="/contacts/create" hx-target="#contact-list" hx-swap="prepend">`.
     - Controller: `create()` method validates and returns *only* the new row HTML.
 
 ## Phase 4: The "Flash" Features (HTMX Interaction)
-- [ ] **Active Search**
+- [x] **Active Search**
     - Add `hx-post="/contacts/search"`, `hx-trigger="keyup changed delay:500ms"` to the search input.
     - Target the table body: `hx-target="#contact-list"`.
     - Controller: Filter data using `LIKE` query and return `view('contacts/_rows')`.
-- [ ] **Inline Delete**
+- [x] **Inline Delete**
     - Add Delete button to row: `btn btn-danger btn-sm`.
     - Add `hx-delete="/contacts/delete/{id}"`.
     - Add `hx-confirm="Delete this contact?"`.
