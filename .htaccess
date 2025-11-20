@@ -1,0 +1,6 @@
+# Increase upload limits for massive CSV files
+php_value upload_max_filesize 2G
+php_value post_max_size 2G
+php_value max_execution_time 1800
+php_value memory_limit 1G
+php_value max_input_time 1800

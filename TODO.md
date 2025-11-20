@@ -65,9 +65,23 @@
     - Return updated table rows to refresh list automatically.
 
 ## Phase 6: Polish & Logic (Optional)
-- [ ] **Flash Messages**
+- [x] **Flash Messages**
     - Add a `div` for success/error messages.
     - Use HTMX `hx-swap-oob="true"` to update the message area when adding/deleting contacts.
-- [ ] **Validation**
+- [x] **Validation**
     - Handle duplicate phone numbers in the Controller.
     - Return error HTML if validation fails.
+
+## Phase 7: Advanced Contact Management
+- [ ] **Edit Contact Feature**
+    - Add edit button to each row with modal for editing
+    - Implement `update()` method in controller
+    - Add validation for edited data
+- [ ] **Contact Details View**
+    - Click on contact row to view full details
+    - Show additional fields like address, birthday, notes
+    - Add profile picture upload capability
+- [ ] **Contact Groups/Categories**
+    - Add categories (Family, Work, Friends, etc.)
+    - Filter contacts by category
+    - Color-coded tags for visual organization
