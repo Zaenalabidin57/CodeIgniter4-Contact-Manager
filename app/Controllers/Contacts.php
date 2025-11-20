@@ -25,10 +25,14 @@ class Contacts extends BaseController
             'email' => $this->request->getPost('email'),
         ];
 
-        $model->insert($data);
-        $contact = $model->find($model->getInsertID());
+        if (empty($data['name']) || empty($data['phone']) || empty($data['email'])) {
+            return '';
+        }
 
-        return view('contacts/_rows', ['contacts' => [$contact]]);
+        $model->insert($data);
+
+        $contacts = $model->findAll();
+        return view('contacts/_rows', ['contacts' => $contacts]);
     }
 
     public function search()
@@ -54,5 +58,56 @@ class Contacts extends BaseController
         $model->delete($id);
 
         return '';
+    }
+
+    public function export()
+    {
+        $model = new ContactModel();
+        $contacts = $model->findAll();
+
+        $filename = 'contacts_' . date('Y-m-d') . '.csv';
+
+        header('Content-Type: text/csv');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+
+        $output = fopen('php://output', 'w');
+
+        fputcsv($output, ['Name', 'Phone', 'Email']);
+
+        foreach ($contacts as $contact) {
+            fputcsv($output, [
+                $contact['name'],
+                $contact['phone'],
+                $contact['email']
+            ]);
+        }
+
+        fclose($output);
+        exit;
+    }
+
+    public function import()
+    {
+        $model = new ContactModel();
+        $file = $this->request->getFile('csv_file');
+
+        if ($file && $file->isValid() && $file->getExtension() === 'csv') {
+            $csvData = array_map('str_getcsv', file($file->getTempName()));
+
+            array_shift($csvData);
+
+            foreach ($csvData as $row) {
+                if (count($row) >= 3) {
+                    $model->insert([
+                        'name' => $row[0],
+                        'phone' => $row[1],
+                        'email' => $row[2]
+                    ]);
+                }
+            }
+        }
+
+        $contacts = $model->findAll();
+        return view('contacts/_rows', ['contacts' => $contacts]);
     }
 }

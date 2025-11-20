@@ -4,11 +4,11 @@
     <td><?= esc($contact['phone']) ?></td>
     <td><?= esc($contact['email']) ?></td>
     <td>
-        <button class="btn btn-danger btn-sm" 
-                hx-delete="/contacts/delete/<?= $contact['id'] ?>" 
-                hx-confirm="Delete this contact?" 
-                hx-target="closest tr" 
-                hx-swap="outerHTML swap:1s">
+        <button class="btn btn-danger btn-sm"
+                hx-post="/contacts/delete/<?= $contact['id'] ?>"
+                hx-confirm="Delete this contact?"
+                hx-target="closest tr"
+                hx-swap="outerHTML swap:0.3s">
             Delete
         </button>
     </td>

@@ -54,11 +54,11 @@
     - Controller: Delete ID and return empty string.
 
 ## Phase 5: Data Management (Import/Export)
-- [ ] **Export to CSV**
+- [x] **Export to CSV**
     - Create `export()` method in Controller.
     - Use `fputcsv` to write data to memory.
     - Return `response()->download(...)`.
-- [ ] **Import from CSV**
+- [x] **Import from CSV**
     - Add File Input to UI (`form-control`).
     - Add Upload Button with `hx-post="/contacts/import"`, `hx-encoding="multipart/form-data"`.
     - Controller: Read file, loop through rows, insert into DB.
