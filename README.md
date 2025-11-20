@@ -1,68 +1,208 @@
-# CodeIgniter 4 Application Starter
+# Flash Contacts - Aplikasi Manajemen Kontak Modern
 
-## What is CodeIgniter?
+Selamat datang di Flash Contacts! Ini adalah aplikasi manajemen kontak yang dibangun dengan CodeIgniter 4, HTMX, dan Bootstrap 5. Aplikasi ini menunjukkan pendekatan "flash" dalam pengembangan web dengan interaksi real-time, operasi CRUD yang seamless, dan antarmuka yang modern tanpa reload halaman tradisional.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## Fitur Utama
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+### 🚀 Core Functionality
+- **CRUD Kontak Lengkap**: Tambah, baca, update, dan hapus kontak dengan mudah
+- **Pencarian Real-time**: Cari kontak langsung saat mengetik (dengan delay 500ms)
+- **Import/Export CSV**: Kelola data massal dengan dukungan file besar
+- **Flash Messages**: Notifikasi sukses/error yang auto-dismiss
+- **Responsive Design**: Interface mobile-first dengan Bootstrap 5
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+### ⚡ Advanced Features
+- **Integrasi HTMX**: Update dinamis tanpa reload halaman
+- **Modal Forms**: Form add/edit dengan Bootstrap modals
+- **Validasi Lengkap**: Validasi client dan server-side dengan deteksi duplikat
+- **Batch Processing**: Import bulk yang efisien dengan progress tracking
+- **File Upload Handling**: Proses CSV aman dengan batasan ukuran
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+## Teknologi yang Digunakan
 
-## Installation & updates
+- **Backend**: CodeIgniter 4 (PHP 8.1+)
+- **Frontend**: Bootstrap 5 + HTMX 2.0
+- **Database**: MySQL/MariaDB
+- **Testing**: PHPUnit 10.5
+- **Build Tool**: Composer
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+## Cara Install
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+### Prerequisites
+- PHP 8.1 atau lebih tinggi
+- Composer
+- MySQL/MariaDB
+- Web server (Apache/Nginx) atau PHP built-in server
 
-## Setup
+### Langkah-langkah Instalasi
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+1. **Install Dependencies**
+   ```bash
+   composer install
+   ```
 
-## Important Change with index.php
+2. **Konfigurasi Environment**
+   ```bash
+   cp env .env
+   # Edit file .env:
+   CI_ENVIRONMENT = development
+   app.baseURL = 'http://localhost:8080/'
+   # Konfigurasi database settings
+   ```
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+3. **Setup Database**
+   ```bash
+   # Buat database dan jalankan migrations
+   php spark migrate
+   ```
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+4. **Set Permissions**
+   ```bash
+   chmod -R 777 writable/
+   ```
 
-**Please** read the user guide for a better explanation of how CI4 works!
+## Menjalankan Aplikasi
 
-## Repository Management
+**Development Server:**
+```bash
+php spark serve
+```
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+**Alternative (built-in PHP server):**
+```bash
+php -S localhost:8080 -t public
+```
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+Aplikasi akan tersedia di `http://localhost:8080`
 
-## Server Requirements
+## Perintah Penting
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+### CodeIgniter CLI (Spark)
+```bash
+# Start development server
+php spark serve
+
+# Database migrations
+php spark migrate
+php spark migrate:rollback
+
+# Buat komponen baru
+php spark make:controller ControllerName
+php spark make:model ModelName
+php spark make:migration MigrationName
+
+# Clear cache
+php spark cache:clear
+```
+
+### Testing
+```bash
+# Run semua tests
+composer test
+# atau
+phpunit
+
+# Run test spesifik
+phpunit tests/feature/ContactsTest.php
+```
+
+### Development Tools
+```bash
+# Update dependencies
+composer update
+
+# Install package baru
+composer require package-name
+
+# Generate autoloader
+composer dump-autoload
+```
+
+## Struktur Project
+
+```
+/app/
+├── Config/          # File konfigurasi
+├── Controllers/     # Application controllers
+│   └── Contacts.php # Controller utama manajemen kontak
+├── Database/        # Database migrations dan seeds
+├── Models/          # Data models
+├── Views/           # View templates
+│   ├── layout.php   # Template layout utama
+│   └── contacts/    # View untuk kontak
+│       ├── index.php      # Halaman utama kontak
+│       ├── _rows.php      # Partial table rows
+│       └── _edit_form.php # Modal edit form
+├── Helpers/         # Custom helper functions
+└── Filters/         # Request filters
+
+/public/             # Web root directory
+/writable/           # Writable directory untuk logs, cache, uploads
+/tests/              # Test files
+/vendor/             # Composer dependencies
+```
+
+## Konvensi Development
+
+### Code Style
+- Ikuti PSR-12 coding standards
+- Gunakan nama variabel dan method yang meaningful
+- Keep controllers thin, models focused on data logic
+- Gunakan dependency injection where appropriate
+
+### File Organization
+- Controllers di `app/Controllers/`
+- Models di `app/Models/`
+- Views organized by feature di `app/Views/`
+- Database migrations di `app/Database/Migrations/`
+
+### HTMX Patterns
+- Gunakan `hx-target` untuk specify update targets
+- Gunakan `hx-swap-oob="true"` untuk flash messages
+- Implement proper loading states dan error handling
+- Return HTML fragments untuk AJAX requests
+
+## Requirements Server
+
+PHP versi 8.1 atau lebih tinggi diperlukan, dengan extensions berikut:
 
 - [intl](http://php.net/manual/en/intl.requirements.php)
 - [mbstring](http://php.net/manual/en/mbstring.installation.php)
+- json (enabled by default - jangan dimatikan)
+- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) jika menggunakan MySQL
+- [libcurl](http://php.net/manual/en/curl.requirements.php) jika menggunakan HTTP\CURLRequest library
 
 > [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+> - End of life PHP 7.4: 28 November 2022
+> - End of life PHP 8.0: 26 November 2023
+> - Jika masih menggunakan PHP 7.4 atau 8.0, upgrade segera
+> - End of life PHP 8.1: 31 Desember 2025
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+## Troubleshooting
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+### Common Issues
+1. **Permission Errors**: Pastikan directory `writable/` writable (755 atau 777)
+2. **Database Connection**: Check `.env` database settings
+3. **HTMX Not Working**: Verify CDN links dan JavaScript console
+4. **CSV Import Fails**: Check file format dan size limits
+
+### Debug Mode
+Enable debug mode di `.env`:
+```ini
+CI_ENVIRONMENT = development
+```
+
+### Logging
+Check logs di `writable/logs/log-*.php` untuk error detail.
+
+## Kontribusi
+
+1. Ikuti existing code conventions
+2. Write tests untuk new features
+3. Update documentation
+4. Gunakan meaningful commit messages
+5. Test thoroughly sebelum submit changes
+
+## License
+
+MIT License - lihat LICENSE file untuk details.
