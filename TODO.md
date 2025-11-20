@@ -4,30 +4,30 @@
 - [x] **Install CodeIgniter 4**
     - Run: `composer create-project codeigniter4/appstarter flash-contacts`
     - Run: `chmod -R 777 writable/` (Important for Linux permissions)
-- [ ] **Configure Environment**
+- [x] **Configure Environment**
     - Rename `env` to `.env`.
     - Set `CI_ENVIRONMENT = development`.
     - Set `app.baseURL = 'http://localhost:8080/'`.
-- [ ] **Database Setup**
+- [x] **Database Setup**
     - Create a MySQL/MariaDB database (e.g., `flash_contacts`).
     - Update `.env` with database credentials (`database.default.hostname`, etc.).
-- [ ] **Install Assets (CDN)**
+- [x] **Install Assets (CDN)**
     - Open `app/Views/layout.php` (create this master layout).
     - Add Bootstrap 5 CSS & JS via CDN.
     - Add HTMX script via CDN.
 
 ## Phase 2: Database & Models
-- [ ] **Create Migration**
+- [x] **Create Migration**
     - Run: `php spark make:migration CreateContactsTable`.
     - Define columns: `id`, `name`, `phone`, `email`, `created_at`.
     - Run: `php spark migrate`.
-- [ ] **Create Model**
+- [x] **Create Model**
     - Run: `php spark make:model ContactModel`.
     - Set `$allowedFields = ['name', 'phone', 'email'];`.
     - Enable timestamps: `$useTimestamps = true;`.
 
 ## Phase 3: Core UI (Read & Create)
-- [ ] **Main Controller**
+- [x] **Main Controller**
     - Create `Contacts` Controller.
     - Create `index()` method to fetch data and load the view.
 - [ ] **Main View Structure (`views/contacts/index.php`)**
