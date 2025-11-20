@@ -101,6 +101,9 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
     <script>
         document.addEventListener('htmx:afterSwap', function() {
+            // Reinitialize HTMX on the new content
+            htmx.process(document.body);
+
             const contactList = document.getElementById('contact-list');
             const noContactsMessage = document.getElementById('no-contacts-message');
 
@@ -110,15 +113,60 @@
             }
         });
 
+        // Handle HTMX errors
+        document.addEventListener('htmx:responseError', function(event) {
+            console.error('HTMX Response Error:', event.detail);
+            const errorMessage = document.createElement('div');
+            errorMessage.className = 'alert alert-danger alert-dismissible fade show';
+            errorMessage.innerHTML = `
+                <strong>Error:</strong> Failed to process request. Please try again.
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            errorMessage.setAttribute('hx-swap-oob', 'true');
+            errorMessage.id = 'flash-messages';
+            document.body.appendChild(errorMessage);
+
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (errorMessage.parentNode) {
+                    errorMessage.parentNode.removeChild(errorMessage);
+                }
+            }, 5000);
+        });
+
+        document.addEventListener('htmx:sendError', function(event) {
+            console.error('HTMX Send Error:', event.detail);
+            const errorMessage = document.createElement('div');
+            errorMessage.className = 'alert alert-warning alert-dismissible fade show';
+            errorMessage.innerHTML = `
+                <strong>Network Error:</strong> Unable to connect to server. Please check your connection.
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            errorMessage.setAttribute('hx-swap-oob', 'true');
+            errorMessage.id = 'flash-messages';
+            document.body.appendChild(errorMessage);
+
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (errorMessage.parentNode) {
+                    errorMessage.parentNode.removeChild(errorMessage);
+                }
+            }, 5000);
+        });
+
+        // Handle modal events for proper initialization
+        document.addEventListener('shown.bs.modal', function (e) {
+            // Process HTMX in modal content
+            const modalBody = e.target.querySelector('.modal-body');
+            if (modalBody) {
+                htmx.process(modalBody);
+            }
+        });
+
         // Custom event to refresh contact list state
         document.addEventListener('refreshContacts', function() {
             // Force HTMX to reinitialize any event listeners
-            const buttons = document.querySelectorAll('[hx-post], [hx-get]');
-            buttons.forEach(button => {
-                button.addEventListener('click', function() {
-                    console.log('HTMX button clicked');
-                });
-            });
+            htmx.process(document.body);
         });
     </script>
 </body>

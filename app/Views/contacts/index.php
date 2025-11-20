@@ -81,7 +81,7 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <form hx-post="/contacts/create" hx-target="#contact-list" hx-swap="innerHTML"
-                  hx-on::after-request="this.reset(); bootstrap.Modal.getInstance(document.querySelector('#addContactModal')).hide(); htmx.trigger(document.body, 'refreshContacts');">
+                  hx-on::after-request="this.reset(); bootstrap.Modal.getInstance(document.querySelector('#addContactModal')).hide(); htmx.process(document.body);">
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-12 mb-3">
@@ -131,7 +131,7 @@
             </div>
             <form hx-post="/contacts/update" hx-target="#contact-list" hx-swap="innerHTML"
                   hx-encoding="multipart/form-data"
-                  hx-on::after-request="bootstrap.Modal.getInstance(document.querySelector('#editContactModal')).hide(); htmx.trigger(document.body, 'refreshContacts');">
+                  hx-on::after-request="bootstrap.Modal.getInstance(document.querySelector('#editContactModal')).hide(); htmx.process(document.body);">
                 <div id="edit-contact-modal-body" class="modal-body">
                     <!-- Form content will be loaded here via HTMX -->
                 </div>

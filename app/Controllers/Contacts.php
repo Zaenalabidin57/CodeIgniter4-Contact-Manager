@@ -39,6 +39,7 @@ class Contacts extends BaseController
         $contacts = $model->findAll();
         $response = view('contacts/_rows', ['contacts' => $contacts]);
         $response .= $this->setFlashMessage('Contact added successfully!', 'success');
+        $response .= '<script>htmx.process(document.body);</script>';
 
         return $response;
     }
@@ -61,7 +62,10 @@ class Contacts extends BaseController
             return $this->setFlashMessage('Contact not found!', 'danger');
         }
 
-        return view('contacts/_edit_form', ['contact' => $contact]);
+        $response = view('contacts/_edit_form', ['contact' => $contact]);
+        $response .= '<script>htmx.process(document.querySelector("#edit-contact-modal-body"));</script>';
+
+        return $response;
     }
 
     public function update()
@@ -101,6 +105,7 @@ class Contacts extends BaseController
         $contacts = $model->findAll();
         $response = view('contacts/_rows', ['contacts' => $contacts]);
         $response .= $this->setFlashMessage('Contact updated successfully!', 'success');
+        $response .= '<script>htmx.process(document.body);</script>';
 
         return $response;
     }
@@ -119,7 +124,10 @@ class Contacts extends BaseController
             $contacts = $model->findAll();
         }
 
-        return view('contacts/_rows', ['contacts' => $contacts]);
+        $response = view('contacts/_rows', ['contacts' => $contacts]);
+        $response .= '<script>htmx.process(document.body);</script>';
+
+        return $response;
     }
 
     private function setFlashMessage($message, $type = 'success')
@@ -249,6 +257,7 @@ class Contacts extends BaseController
 
         $contacts = $model->findAll();
         $response .= view('contacts/_rows', ['contacts' => $contacts]);
+        $response .= '<script>htmx.process(document.body);</script>';
 
         return $response;
     }
